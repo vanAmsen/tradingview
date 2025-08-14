@@ -1,0 +1,29 @@
+//@version=5
+strategy(title="Supertrend Strategy", overlay=true, initial_capital=10000,
+    default_qty_type=strategy.percent_of_equity, default_qty_value=100)
+
+atr_period = input.int(10, title="ATR Period")
+multiplier = input.float(3.0, title="Multiplier")
+
+tradeLong = input.bool(true, title="Trade Long")
+tradeShort = input.bool(true, title="Trade Short")
+
+[supertrend, direction] = ta.supertrend(multiplier, atr_period)
+
+long_condition = ta.crossover(close, supertrend)
+short_condition = ta.crossunder(close, supertrend)
+
+plot(supertrend, color = direction < 0 ? color.red : color.green, title="Supertrend")
+
+if (tradeLong and long_condition)
+    strategy.entry("Long", strategy.long)
+
+if (tradeLong and short_condition)
+    strategy.close("Long")
+
+if (tradeShort and short_condition)
+    strategy.entry("Short", strategy.short)
+
+if (tradeShort and long_condition)
+    strategy.close("Short")
+

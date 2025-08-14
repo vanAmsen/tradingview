@@ -22,6 +22,7 @@ Welcome to my TradingView PineScript Repository! Here, I've curated a collection
     - [x] Breakout Strategy
     - [x] Swing Trading Strategy
     - [x] MACD Crossover
+    - [x] Supertrend Strategy
     - ... (more to be added)
 
 ---
